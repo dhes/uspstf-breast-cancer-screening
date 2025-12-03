@@ -1,21 +1,20 @@
-id: smart.who.int.ig-empty
-canonical: http://smart.who.int/ig-empty
-name: IGEmpty
-title: Empty IG
-description: An empty Implementation Guide to be used as a starting point for building SMART Guidelines Implementation Guides
+id: io.github.dhes.breast-cancer-screening
+canonical: https://dhes.github.io/uspstf-breast-cancer-screening
+name: BreastCancerScreeningCDS
+title: "Breast Cancer Screening Clinical Decision Support"
+description: "FHIR CPG Implementation Guide for breast cancer screening clinical decision support, implementing USPSTF 2024 breast cancer screening recommendations. This is an independent implementation and is not officially endorsed by the U.S. Preventive Services Task Force."
 status: draft # draft | active | retired | unknown
-experimental: false
+experimental: true
 version: 0.1.0
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
-#fhirVersion: 4.3.0 # https://www.hl7.org/fhir/valueset-FHIR-version.html
-copyrightYear: 2023+
+copyrightYear: 2025+
 releaseLabel: ci-build # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
-license: CC-BY-SA-3.0-IGO # https://www.hl7.org/fhir/valueset-spdx-license.html
-jurisdiction: http://unstats.un.org/unsd/methods/m49/m49.htm#001 "World" # https://www.hl7.org/fhir/valueset-jurisdiction.html
+license: CC0-1.0 # Public domain - https://www.hl7.org/fhir/valueset-spdx-license.html
+jurisdiction: urn:iso:std:iso:3166#US "United States of America" # https://www.hl7.org/fhir/valueset-jurisdiction.html
 publisher:
-  name: WHO
-  url: http://who.int
-  # email: test@example.org
+  name: Dan Heslinga, MD
+  url: https://github.com/dhes/uspstf-breast-cancer-screening
+  # email: your@email.org
 
 dependencies:
 #  hl7.fhir.core:
@@ -32,19 +31,8 @@ dependencies:
   hl7.fhir.uv.sdc: 3.0.0
   hl7.fhir.uv.cpg: 2.0.0
   hl7.fhir.us.cqfmeasures: 5.0.0
-  # Actual dependencies
-  smart.who.int.base:
-    id: sb
-    version: 0.1.0
-    reason: This IG uses SMART base computable guideline capabilities
-  # smart.who.int.base-clinical:
-  #   id: sbc
-  #   version: current
-  #   reason: This IG uses SMART base clinical capabilities
-
-meta:
-  profile:
-    - http://smart.who.int/base/StructureDefinition/SGImplementationGuide
+  # Actual dependencies - using CPG-on-FHIR for clinical decision support
+  # All other dependencies above are required by CPG
 
 pages:
   index.md:
