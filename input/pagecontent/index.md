@@ -1,51 +1,70 @@
-<!-- please keep only this for L2 DAK -->
-{% include index-dak.md %}
-
 <div>
-<p> This implementation guide and set of artifacts are still undergoing development. </p>
-<p> Content is for demonstration purposes only. </p>
+<p>This implementation guide is in early development (v0.1.0).</p>
+<p>Content is for demonstration and testing purposes only.</p>
+<p><strong>This is an independent implementation and is not officially endorsed by the U.S. Preventive Services Task Force.</strong></p>
 </div>{:.stu-note}
 
 
-### Summary 
-This implementation guide includes a machine-readable representation of WHO guidelines for <mark>[insert health domain here]</mark>, as documented in the WHO Digital Adaptation Kit for <mark>[insert health domain here]</mark> (link forthcoming) and explicitly encodes computer-interoperable logic, including data models, terminologies, and logic expressions, in a computable language to support implementation of <mark>[insert health domain here]</mark> use cases by WHO Member States.
+### Summary
 
-The guide is part of the [WHO SMART Guidelines approach](https://www.who.int/teams/digital-health-and-innovation/smart-guidelines) to support countries to integrate WHO global health and data recommendations into digital systems accurately and consistently. It defines a series of FHIR Resources, Profiles, Extensions, and Terminology based on the WHO <mark>[insert health domain here]</mark> Digital Adaptation Kit (link forthcoming). 
+This implementation guide provides a computable, FHIR-based representation of the [2024 USPSTF Breast Cancer Screening Recommendations](https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening) for point-of-care clinical decision support.
 
-Supporting guidance, recommendations, resources, and standards are included in the <a href="references.html">References</a> and <a href="dependencies.html">Dependencies</a>.
+**Purpose:** Enable real-time screening recommendations in EHR systems using standards-based clinical decision support.
 
-### About this implementation guide
+**Guideline Source:** U.S. Preventive Services Task Force (USPSTF) Breast Cancer Screening Recommendation Statement (April 2024)
 
-This implementation guide is broken into the following levels of [knowledge representation](https://hl7.org/fhir/uv/cpg/documentation-approach-06-01-levels-of-knowledge-representation.html):
-- <a href="index.html">Home</a> - contains references to the guidance, guidelines, policies and recommendations underpinning this implementation guide.
-- <a href="business-requirements.html">Business Requirements</a> - contains the requirements for this implementation guide including the definition of key concepts, use cases, and a data dictionary.      
-- <a href="data-models-and-exchange.html">Data Models and Exchange</a> - contains the data models and data exchange protocols with actors and transactions defined.
-- <a href="deployment.html">Deployment Guidance </a> - contains relevant technical specifications and guidance, testing resources, reference implementation materials, and supporting guidance for adaptation to local contexts.
+**Scope:** Age-based screening recommendations for average-risk women ages 40-74 years.
 
-This guide is prepared to facilitate digital implementation of WHO <mark>[insert health domain here]</mark> guidelines by providing FHIR-based computable representations of and implementation guidance for using the key components of the WHO <mark>[insert health domain here]</mark> digital adaptation kit (DAK):
+### Key Recommendations Implemented
 
-* Health Interventions & Recommendations
-* Generic Personas
-* User Scenarios
-* Business Processes & Workflows
-* Core Data Elements
-* Decision Support Logic
-* Indicators & Monitoring
-* Functional & Non-functional Requirements
+| Age Group | Recommendation | Grade |
+|-----------|---------------|-------|
+| **40-49 years** | The decision to start screening before age 50 should be an individual one. Discuss benefits and harms with the patient. | **C** |
+| **50-74 years** | Recommend biennial screening mammography. | **B** |
+| **75+ years** | Current evidence is insufficient to assess the balance of benefits and harms. | **I** |
 
-This guide is a companion to the Digital Adaptation Kit (DAK) and should be used side-by-side with it. Implementers are strongly encouraged to make use of the Digital Adaptation Kit. The focus of this guide is on the explanation and use of the computable artifacts.
+### What This IG Provides
 
-This guide assumes use of the following resources: 
-* [IPS Patient](http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips)
-* [CPG ActivityDefinitions](https://hl7.org/fhir/uv/cpg/artifacts.html#activitydefinition-index)
+**Computable Artifacts:**
+- **PlanDefinitions** - Age-based screening logic using CPG-on-FHIR patterns
+- **CQL Libraries** - Clinical Quality Language decision logic
+- **ActivityDefinitions** - Actionable recommendations (order mammogram, patient education)
+- **Test Patients** - Example scenarios for validation
 
-- For a complete listing of the artifacts defined in this implementation guide, refer to the [Artifact Index](artifacts.html).
-- A complete offline copy of this implementation guide can be found on the [Downloads](downloads.html) page.
+**Standards Used:**
+- FHIR R4 (Fast Healthcare Interoperability Resources)
+- CPG-on-FHIR (Clinical Practice Guidelines)
+- CQL (Clinical Quality Language)
 
-- This Implementation Guide makes use of [Clinical Quality Language](https://cql.hl7.org/) for the decision support artifacts including the PlanDefinitions and Measures. They are used to express how a calculation should occur and can be used with a CQL engine in order to process the decision or indicator directly from the applicable FHIR resources. Links to this specification, the FHIR Clinical Practice Guidelines Speciciation, and other helpful resources can be found in the Support dropdown.
+### About this Implementation Guide
+
+This implementation guide follows [HL7 CPG knowledge representation levels](https://hl7.org/fhir/uv/cpg/documentation-approach-06-01-levels-of-knowledge-representation.html):
+
+- **L1: Narrative** - USPSTF 2024 Recommendation Statement
+- **L2: Semi-structured** - Decision tables (see [Decision Logic](decision-logic.html))
+- **L3: Structured/Computable** - FHIR PlanDefinitions and CQL (this IG)
+- **L4: Executable** - Deployment guides and reference implementations
+
+**Navigation:**
+- [Decision Logic](decision-logic.html) - Decision tables and screening algorithms
+- [Test Data](test-data.html) - Example test patients
+- [Artifacts](artifacts.html) - All FHIR resources (PlanDefinitions, Libraries, etc.)
+- [Downloads](downloads.html) - Complete offline copy
+
+### Deployment
+
+This IG is designed to integrate with:
+- **FHIR Servers** via PlanDefinition `$apply` operation
+- **CDS Hooks** for EHR integration
+- **SMART on FHIR** apps for patient-facing tools
+
+See [Testing](testing.html) for deployment examples with HAPI FHIR.
 
 ### Disclaimer
-The specification herewith documented is a demo working specification and may not be used for any implementation purposes. This draft is provided without warranty of completeness or consistency and the official publication supersedes this draft. No liability can be inferred from the use or misuse of this specification or its consequences.
+
+This is an independent, open-source implementation of published USPSTF recommendations. It is provided "as-is" for research, testing, and implementation purposes. This implementation guide is not officially endorsed by the U.S. Preventive Services Task Force.
+
+Clinical users should always refer to the [official USPSTF recommendation](https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening) and use clinical judgment.
 
 ### Dependencies
 
